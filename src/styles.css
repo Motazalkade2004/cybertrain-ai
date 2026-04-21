@@ -1,0 +1,170 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Bilingual fonts */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-glow: var(--primary-glow);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-rose: var(--rose);
+  --color-lavender: var(--lavender);
+  --color-blush: var(--blush);
+
+  --font-sans: 'Inter', 'Cairo', system-ui, sans-serif;
+  --font-arabic: 'Cairo', 'Inter', system-ui, sans-serif;
+  --font-display: 'Playfair Display', 'Cairo', serif;
+
+  --shadow-soft: 0 4px 20px -4px color-mix(in oklab, var(--primary) 20%, transparent);
+  --shadow-glow: 0 8px 40px -8px color-mix(in oklab, var(--primary-glow) 50%, transparent);
+  --shadow-card: 0 2px 12px -2px color-mix(in oklab, var(--rose) 15%, transparent);
+}
+
+/* Soft Pink + White + Blush palette */
+:root {
+  --radius: 1rem;
+
+  --background: oklch(0.99 0.008 350);
+  --foreground: oklch(0.28 0.06 350);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.28 0.06 350);
+
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.28 0.06 350);
+
+  /* Primary: Soft Rose Pink */
+  --primary: oklch(0.68 0.19 350);
+  --primary-foreground: oklch(0.99 0.005 350);
+  --primary-glow: oklch(0.82 0.13 345);
+
+  --secondary: oklch(0.96 0.025 350);
+  --secondary-foreground: oklch(0.4 0.1 350);
+
+  --muted: oklch(0.97 0.012 350);
+  --muted-foreground: oklch(0.55 0.05 350);
+
+  --accent: oklch(0.93 0.04 350);
+  --accent-foreground: oklch(0.35 0.1 350);
+
+  --destructive: oklch(0.6 0.22 25);
+  --destructive-foreground: oklch(0.99 0 0);
+
+  --success: oklch(0.7 0.15 160);
+  --success-foreground: oklch(0.99 0 0);
+
+  --warning: oklch(0.78 0.16 70);
+  --warning-foreground: oklch(0.25 0.05 70);
+
+  --border: oklch(0.93 0.018 350);
+  --input: oklch(0.95 0.015 350);
+  --ring: oklch(0.68 0.19 350);
+
+  --rose: oklch(0.75 0.17 350);
+  --lavender: oklch(0.88 0.06 340);
+  --blush: oklch(0.94 0.04 350);
+
+  --gradient-primary: linear-gradient(135deg, oklch(0.78 0.15 350) 0%, oklch(0.86 0.1 340) 100%);
+  --gradient-soft: linear-gradient(180deg, oklch(1 0 0) 0%, oklch(0.97 0.022 350) 100%);
+  --gradient-hero: radial-gradient(ellipse at top, oklch(0.92 0.07 350 / 0.55), transparent 60%),
+                   radial-gradient(ellipse at bottom right, oklch(0.9 0.06 340 / 0.45), transparent 60%);
+  --gradient-card: linear-gradient(135deg, oklch(1 0 0) 0%, oklch(0.98 0.018 350) 100%);
+}
+
+.dark {
+  --background: oklch(0.2 0.04 350);
+  --foreground: oklch(0.97 0.012 350);
+  --card: oklch(0.25 0.05 350);
+  --card-foreground: oklch(0.97 0.012 350);
+  --popover: oklch(0.25 0.05 350);
+  --popover-foreground: oklch(0.97 0.012 350);
+  --primary: oklch(0.78 0.15 350);
+  --primary-foreground: oklch(0.2 0.04 350);
+  --primary-glow: oklch(0.85 0.12 345);
+  --secondary: oklch(0.3 0.05 350);
+  --secondary-foreground: oklch(0.97 0.012 350);
+  --muted: oklch(0.28 0.04 350);
+  --muted-foreground: oklch(0.72 0.04 350);
+  --accent: oklch(0.35 0.07 350);
+  --accent-foreground: oklch(0.97 0.012 350);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 14%);
+  --ring: oklch(0.78 0.15 350);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--gradient-soft);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    min-height: 100vh;
+  }
+  html[dir="rtl"] body { font-family: var(--font-arabic); }
+  h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.02em; }
+  html[dir="rtl"] h1, html[dir="rtl"] h2, html[dir="rtl"] h3 { font-family: var(--font-arabic); }
+}
+
+@layer utilities {
+  .gradient-primary { background: var(--gradient-primary); }
+  .gradient-hero { background: var(--gradient-hero); }
+  .gradient-card { background: var(--gradient-card); }
+  .text-gradient {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .shadow-soft { box-shadow: var(--shadow-soft); }
+  .shadow-glow { box-shadow: var(--shadow-glow); }
+  .shadow-card { box-shadow: var(--shadow-card); }
+  .glass {
+    background: color-mix(in oklab, var(--card) 70%, transparent);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+  .animate-float { animation: float 6s ease-in-out infinite; }
+  .animate-pulse-glow { animation: pulseGlow 3s ease-in-out infinite; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 20px -5px var(--primary-glow); }
+  50% { box-shadow: 0 0 40px 0 var(--primary-glow); }
+}
